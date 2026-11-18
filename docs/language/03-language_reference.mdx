@@ -10,37 +10,39 @@ spaces as the use of the tab character is aways better for cases of
 acessibility, slightly reduction in source code size and user size preference.
 
 ---
+
 ### keywords
 
-| Keyword    | Purpose                                                                                                                  |
-|:----------:|:-------------------------------------------------------------------------------------------------------------------------|
-| `from`     | Defines a `from ... import` statement. See [Importing modules and namespaces](#importing-modules-and-namespaces)         |
-| `let`      | Defines a variable value field                                                                                           |
-| `const`    | Defines a constant value field                                                                                           |
-| `func`     | Defines a function. See [functions](#functions)                                                                          |
-| `struct`   | Defines a structure. See [structures](#structures)                                                                       |
-| `typedef`  | Defines a typedef. See [typedefs](#typedefs)                                                                             |
-| `if`       | Defines a conditional if statement. See [if, elif and else blocks](#if-elif-and-else-blocks)                             |
-| `elif`     | Defines a conditional elif statement. See [if, elif and else blocks](#if-elif-and-else-blocks)                           |
-| `else`     | Defines an else statement. See [if, elif and else blocks](#if-elif-and-else-blocks)                                      |
-| `for`      | Defines a for loop statement. See [for loops](#for-loops)                                                                |
-| `while`    | Defines a while loop statement. See [while loops](#while-loops)                                                          |
-| `match`    | Defines a value matching expression. See [match](#match)                                                                 |
-| `new`      | Creates an object's instance. See [structures](#structures)                                                              |
-| `async`    | Marks a async function call as asyncronous. See [async](#async)                                                          |
-| `await`    | Marks a async function call as syncronous. See [async](#async)                                                           |
-| `label`    | Declares a label or indicates a label type. See [labels](#labels)                                                        |
-| `try`      | Makes the called function automatically throw up any error. See [errors](#errors)                                        |
-| `catch`    | Captures and handles an error returned by a function. See [errors](#errors)                                              |
-| `throw`    | Makes the function return an error. See [errors](#errors)                                                                |
-| `destroy`  | Destroys an object and performs it cleanup process                                                                       |
-| `defer`    | Execute code right before the function's return. See [defer & errdefer](#defer--errdefer)                                |
-| `errdefer` | Execute code right before the function's error return. See [defer & errdefer](#defer--errdefer)                          |
-| `unsafe`   | Execute code in an unchecked context. See [unsafe](#unsafe)                                                              |
+|  Keyword   | Purpose                                                                                                          |
+| :--------: | :--------------------------------------------------------------------------------------------------------------- |
+|   `from`   | Defines a `from ... import` statement. See [Importing modules and namespaces](#importing-modules-and-namespaces) |
+|   `let`    | Defines a variable value field                                                                                   |
+|  `const`   | Defines a constant value field                                                                                   |
+|   `func`   | Defines a function. See [functions](#functions)                                                                  |
+|  `struct`  | Defines a structure. See [structures](#structures)                                                               |
+| `typedef`  | Defines a typedef. See [typedefs](#typedefs)                                                                     |
+|    `if`    | Defines a conditional if statement. See [if, elif and else blocks](#if-elif-and-else-blocks)                     |
+|   `elif`   | Defines a conditional elif statement. See [if, elif and else blocks](#if-elif-and-else-blocks)                   |
+|   `else`   | Defines an else statement. See [if, elif and else blocks](#if-elif-and-else-blocks)                              |
+|   `for`    | Defines a for loop statement. See [for loops](#for-loops)                                                        |
+|  `while`   | Defines a while loop statement. See [while loops](#while-loops)                                                  |
+|  `match`   | Defines a value matching expression. See [match](#match)                                                         |
+|   `new`    | Creates an object's instance. See [structures](#structures)                                                      |
+|  `async`   | Marks a async function call as asyncronous. See [async](#async)                                                  |
+|  `await`   | Marks a async function call as syncronous. See [async](#async)                                                   |
+|  `label`   | Declares a label or indicates a label type. See [labels](#labels)                                                |
+|   `try`    | Makes the called function automatically throw up any error. See [errors](#errors)                                |
+|  `catch`   | Captures and handles an error returned by a function. See [errors](#errors)                                      |
+|  `throw`   | Makes the function return an error. See [errors](#errors)                                                        |
+| `destroy`  | Destroys an object and performs it cleanup process                                                               |
+|  `defer`   | Execute code right before the function's return. See [defer & errdefer](#defer--errdefer)                        |
+| `errdefer` | Execute code right before the function's error return. See [defer & errdefer](#defer--errdefer)                  |
+|  `unsafe`  | Execute code in an unchecked context. See [unsafe](#unsafe)                                                      |
 
 Other keyword-like tokens are not reserved, working as such only in certain contexts
 
 ---
+
 ### Statements and Line Breaks
 
 Statements are syntatic units that defines actions for the program to take.
@@ -53,6 +55,7 @@ beggins and ends.
 
 In tq, every line inside a procedure is interpreted as a sinlge statement.
 e.g.:
+
 ```tq
 #/// func scope ///
 Std.Console.writeln("First statement")
@@ -94,6 +97,10 @@ from Std.Console
 import
 { write } # That is not part of the statement
 
+```
+
+```tq
+#/// func scope ///
 # Behaves as expected
 return result
 
@@ -109,14 +116,14 @@ It will emulate a line break when interpreted. e.g:
 write("Hello, "); write("World!"); write("\n")
 ```
 
-
-
 ---
+
 ### Expressions
 
 Expressions are textual rrepresentations of values or operations.
 
 They may represent:
+
 - literals
 - variable references
 - operations
@@ -124,18 +131,17 @@ They may represent:
 - object access
 - collections
 
-
 ```tq
 let global = ...
 
 func ... {
 	Std.Console.writeln(  # Function call xpression
-		gloal             #   '- Fieeld reference expression
+		global            #   '- Fieeld reference expression
 	)
 	Std.Console.writeln(  # Fnction call expression
 		"Hello, World!"   #   '- String literal expression
 	)
-	
+
 	# Local variables are expressions too!
 	let collection = {5, 10, 20}.repeat(10 * 10)
 	# Number literal  ^  ^^  ^^         ^^   ^^
@@ -222,28 +228,27 @@ Std.Console.writeln((10 + 5) * 20) # 300
 | `a--`       | Postfix decrement                                                            |
 | `a!`        | Assert non-null / force unwrap                                               |
 | `a?`        | Safe unwrap / optional access                                                |
-| `a.b`       | Member access                                                                |
+| `a.b`       | Member access or property getter calling                                     |
 | `a(b)`      | Function call or generic implementation                                      |
 | `a[b]`      | Index access                                                                 |
-
 
 ### Operator Precedence
 
 From lowest precedence to highest precedence.
 
-| Level | Operators                                      |
-| ----- | ---------------------------------------------- |
-| 1     | `=` `+=` `-=` `*=` `/=` `%=`                   |
-| 2     | `?:`                                           |
-| 3     | `or` `and`                                     |
-| 4     | `+`  `+%` `+\|` `-` `-%` `-\|`                 |
-| 5     | `*` `*%` `*\|` `/` `/_` `/^` `%` `**`          |
-| 6     | `==` `!=` `===` `!==` `<` `>` `<=` `>=`        |
-| 7     | `AND` `OR` `XOR` `<<` `>>`                     |
-| 8     | `as`                                           |
-| 9     | Prefix: `+` `-` `*`  `&` `~` `!` `?` `++` `--` |
-| 10    | Postfix: `++` `--` `!` `?`                     |
-| 11    | `a.b` `a(b)` `a[b]`                            |
+| Level | Operators                                     |
+| ----- | --------------------------------------------- |
+| 1     | `=` `+=` `-=` `*=` `/=` `%=`                  |
+| 2     | `?:`                                          |
+| 3     | `or` `and`                                    |
+| 4     | `+` `+%` `+\|` `-` `-%` `-\|`                 |
+| 5     | `*` `*%` `*\|` `/` `/_` `/^` `%` `**`         |
+| 6     | `==` `!=` `===` `!==` `<` `>` `<=` `>=`       |
+| 7     | `AND` `OR` `XOR` `<<` `>>`                    |
+| 8     | `as`                                          |
+| 9     | Prefix: `+` `-` `*` `&` `~` `!` `?` `++` `--` |
+| 10    | Postfix: `++` `--` `!` `?`                    |
+| 11    | `a.b` `a(b)` `a[b]`                           |
 
 #### Expression Types
 
@@ -291,11 +296,12 @@ func main() !void {
 }
 ```
 
-The value of `x` must aways be `7` 
+The value of `x` must aways be `7`
 
 </details>
 
 ---
+
 ## Data and Types
 
 tq is a strictly-typed language. It means that every data or object that
@@ -309,6 +315,7 @@ it can be used to define complex structures, non-numerical data, lists, referenc
 and alike.
 
 An example on the use of types:
+
 ```tq
 from Std.Console import
 
@@ -357,6 +364,7 @@ from Std.Console import
 }
 
 ```
+
 ```text title="Console Output"
 The value is a byte and it is 8!
 The value is an int32 and it is 32!
@@ -366,6 +374,7 @@ The value is an int32 and it is 16!
 Bellow, there is a list o the language's built-in types.
 
 ---
+
 ### Integer
 
 The simplest way of representing numbers is with integers. Integers
@@ -379,6 +388,7 @@ To declare an integer type in the TQ language, use the lowercase letter
 by a number that defines the bit width of the type.
 
 Examples of valid integer types are:
+
 ```pseudo
 i8    # signed 8-bit integer
 u16   # unsigned 16-bit integer
@@ -400,23 +410,23 @@ More about this will be covered in [alignment](/docs/language/language_reference
 The following non-exhaustive table shows some common integer types and
 its corresponding type in the C programming language:
 
-| Alias          | Equivalent in C | Size                  | Range                           |
-|----------------|:---------------:|:---------------------:|:-------------------------------:|
-| `i8`           | `int8_t`        | 8-bits                | -128 to 127                     |
-| `i16`          | `int16_t`       | 16-bits               | -32,768 to 32,767               |
-| `i32`          | `int32_t`       | 32-bits               | -2,147,483,648 to 2,147,483,647 |
-| `i64`          | `int64_t`       | 64-bits               | -9.2x10¹⁸ to 9.2x10¹⁸           |
-| `int`          | `size_t`*       | (target word size)    | (target word range)             |
-| `iptr`         | `intptr_t`      | (target pointer size) | (target pointer range)          |
-| `u8`           | `uint8_t`       | 8-bits                | 0 to 255                        |
-| `u16`          | `uint16_t`      | 16-bits               | 0 to 65,535                     |
-| `u32`          | `uint32_t`      | 32-bits               | 0 to 4,294,967,295              |
-| `u64`          | `uint64_t`      | 64-bits               | 0 to 1.8x10¹⁹                   |
-| `uint`         | `usize_t`*      | (target word size)    | (target word range)             |
-| `uptr`         | `uintptr_t`     | (target pointer size) | (target pointer range)          |
-| `byte`         | `char`          | (target byte size)    | (target byte range)             |
+| Alias  | Equivalent in C |         Size          |              Range              |
+| ------ | :-------------: | :-------------------: | :-----------------------------: |
+| `i8`   |    `int8_t`     |        8-bits         |           -128 to 127           |
+| `i16`  |    `int16_t`    |        16-bits        |        -32,768 to 32,767        |
+| `i32`  |    `int32_t`    |        32-bits        | -2,147,483,648 to 2,147,483,647 |
+| `i64`  |    `int64_t`    |        64-bits        |      -9.2x10¹⁸ to 9.2x10¹⁸      |
+| `int`  |   `size_t`\*    |  (target word size)   |       (target word range)       |
+| `iptr` |   `intptr_t`    | (target pointer size) |     (target pointer range)      |
+| `u8`   |    `uint8_t`    |        8-bits         |            0 to 255             |
+| `u16`  |   `uint16_t`    |        16-bits        |           0 to 65,535           |
+| `u32`  |   `uint32_t`    |        32-bits        |       0 to 4,294,967,295        |
+| `u64`  |   `uint64_t`    |        64-bits        |          0 to 1.8x10¹⁹          |
+| `uint` |        -        |  (target word size)   |       (target word range)       |
+| `uptr` |   `uintptr_t`   | (target pointer size) |     (target pointer range)      |
+| `byte` |     `char`      |  (target byte size)   |       (target byte range)       |
 
-(* - Platform-dependent alias)
+(\* - Platform-dependent alias)
 
 The `int`, `uint`, `iptr`, `uptr` and `byte` types are special integers that are defined
 by the target. `byte` is the [byte size](https://en.wikipedia.org/wiki/Byte) of the machine.
@@ -427,22 +437,23 @@ architecture.
 
 E.g.:
 If compiling the project to an IA-32 architecture based machine: \
-    `int` = `i32` \
-    `uptr` = `u32`
+ `int` = `i32` \
+ `uptr` = `u32`
 
 If compiling the project to an amd64 architecture based machine: \
-    `int` = `i64` \
-    `uptr` = `u64`
+ `int` = `i64` \
+ `uptr` = `u64`
 
 If compiling the project to a dotnet assembly: \
-    `int` = `i32` \
-    `uptr` = `[System.Runtime]System.UIntPtr`
+ `int` = `i32` \
+ `uptr` = `[System.Runtime]System.UIntPtr`
 
 If compiling the project to thr AVR architecture based machine: \
-    `int` = `i8` \
-    `uptr` = `u16`
+ `int` = `i8` \
+ `uptr` = `u16`
 
 ---
+
 ### Floating-point
 
 FP(floating-point) numbers are somewhat complicated numerical values used to reproduce fractions.
@@ -458,9 +469,10 @@ corresponding type in the C programming language:
 | `f32`  |     `float`     |
 | `f64`  |    `double`     |
 | `f80`  |  `long double`  |
-| `f128` |  `_Float128`    |
+| `f128` |   `_Float128`   |
 
 ---
+
 ### Boolean
 
 Booleans are types that can only represent the binary values `true` or `false`.
@@ -478,14 +490,16 @@ let cake = false
 if (cake) Std.Console.writeln("Yummy!")
 else Std.Console.writeln("The cake is a lie!")
 ```
+
 ```text title="Console Output"
 The cake is a lie!
 ```
 
 ---
+
 ### String
 
-A string is a data structure that can store and reproduce text data. 
+A string is a data structure that can store and reproduce text data.
 
 ```tq
 #/// func scope ///
@@ -500,6 +514,7 @@ Std.Console.writeln(mySpeek)
 mySpeek = "Goodbye, World!"
 Std.Console.writeln(mySpeek)
 ```
+
 ```text title="Console Output"
 Hello, World!
 Goodbie, World!
@@ -519,6 +534,7 @@ In tq, all strings are by default encoded in the host's default encoding (UTF-8 
 To be able to use any specific encodings, use the `Std.memory.StringBuffer` type.
 
 ---
+
 ### Char
 
 Chars are type definitions made to hold a single text character. Char values can
@@ -538,6 +554,7 @@ Chars are explicitly castable to and from any integer. Trying to storage an wide
 #/// func scope ///
 char    # 32-bits | can represent single unicode codepoints
 ```
+
 ```tq
 #/// func scope ///
 const string myString = "Hello, World!"
@@ -549,14 +566,18 @@ Std.Console.writeln(myChar as byte) # '87'
 ```
 
 ---
+
 ### Range
 
 Ranges are types with a special syntax and are used widelly though the language.
 They can be representd as:
+
 ```pseudo
 <start>..<finish>:<step>
 ```
+
 And some values can be implicited, like:
+
 ```tq
 #/// func scope ///
 ..10     # from 0 to 10
@@ -566,6 +587,7 @@ And some values can be implicited, like:
 ```
 
 To iterate though a range, get an instance of the range iterator:
+
 ```tq
 #/// func scope ///
 from Std.Console import
@@ -578,7 +600,9 @@ while (iterator.reachEnd()) : (i = iterator.next()) {
     writeln(i)
 }
 ```
+
 or using a for-loop:
+
 ```tq
 #/// func scope ///
 let uint i
@@ -588,15 +612,18 @@ for i in iterator {
 ```
 
 ---
+
 ### Void
 
 Void is an abstract type that is used to indicate that a value is not returned.
+
 ```tq
 #/// func scope ///
 void
 ```
 
 ---
+
 ### Opaque
 
 Opaque is an abstract type used to represent an unknown-sized data.
@@ -604,6 +631,7 @@ It can only be used alongside with pointers to represent a runtime
 data with no specific type.
 
 Semantically, it is equivalent as `void` in C.
+
 ```tq
 #/// func scope ///
 opaque
@@ -612,25 +640,31 @@ opaque
 Any type can be explicitly casted to `opaque`. The inverse process can be done in a secure way though instance helper methods
 
 ---
+
 ### NoReturn
 
 NoReturn is an abstract type that is used to indicate that a function does not returns.
+
 ```tq
 #/// func scope ///
 noreturn
 ```
 
 ---
+
 ### Label
 
 The label do represents the type of a [`Label`](#).
+
 ```tq
 #/// func scope ///
 label
 ```
 
 ---
+
 ### Collections
+
 Collections are extremelly important components of a program for easy and efficient handling of huge amounts of data. \
 In some examples of data collections are Arrays, Linked Lists, Queues, Stacks and Dictionaries, all those beung built-in or
 easy to use when using the Std Lib.
@@ -651,12 +685,12 @@ of its type and cannot change after declaration.
 #/// func scope ///
 let [5]i32 numbers = {10, 20, 30, 40, 50}
 
-const [_]string fruits = [
+const [_]string fruits = {
     "orange",
     "mango",
     "strawberry",
     "tomato"
-]
+}
 
 const [20]i8 myBytes
 ```
@@ -679,7 +713,7 @@ Because slices reference the original array memory, modifications made through a
 
 ```tq
 #/// func scope ///
-let [5]i32 numbers = [10, 20, 30, 40, 50]
+let [5]i32 numbers = {10, 20, 30, 40, 50}
 
 let []i32 middle = numbers[1..4]
 
@@ -690,6 +724,7 @@ Std.Console.writeln(numbers)
 ```
 
 the example above:
+
 - `numbers[1..4]` creates a slice referencing the elements from index 1 up to 4
 - middle does not store or copies the values
 - changing `middle[0]` also changes the respective value in the original array
@@ -697,6 +732,7 @@ the example above:
 Slices are commonly used to pass arrays efficiently without copying their contents.
 
 #### The index Operator
+
 The index operator `[i]` accesses individual elements inside arrays and slices.
 The index is written inside square brackets after the array or slice identifier.
 Indexes start at zero, where 0 represents the first element.
@@ -704,7 +740,7 @@ The operator returns the element stored at the specified position.
 
 ```tq
 #/// func scope ///
-let []i32 myArray = &[10, 20, 30, 40, 50]
+let []i32 myArray = &{10, 20, 30, 40, 50}
 
 let i32 elementAt1 = myArray[1] # = 20
 let i32 elementAt2 = myArray[2] # = 30
@@ -715,7 +751,7 @@ Any integer numeric type is valid as an index value.
 
 ```tq
 #/// func scope ///
-let []i32 myArray = &[10, 20, 30, 40, 50]
+let []i32 myArray = &{10, 20, 30, 40, 50}
 
 let i8 myIndex = 0
 Std.Console.writeln(myArray[myIndex])
@@ -753,6 +789,7 @@ func main() !void {
     for i in byteList do writeln(i)
 }
 ```
+
 ```text title="Console Output"
 10
 20
@@ -787,13 +824,14 @@ func main() !void {
     writeln(byteQueue.peek())
 }
 ```
+
 ```text title="Console Output"
 10
 30
 40
 ```
 
-### Stacks
+#### Stacks
 
 Stacks are `DynamicArray`s with specific behavior specialized to work as a FILO list.
 
@@ -815,6 +853,7 @@ func main() !void {
     writeln(byteStack.peek())
 }
 ```
+
 ```text title="Console Output"
 40
 30
@@ -822,6 +861,7 @@ func main() !void {
 ```
 
 #### Dictionaries
+
 :::not-implemented
 :::
 
@@ -832,6 +872,7 @@ Dictionary preserves no insertion order unless explicitly stated otherwise.
 // TODO
 
 ---
+
 ### Structures
 
 Structures, also known as complex data types, are type abstractions to manipulate
@@ -842,6 +883,7 @@ and even behaviour, allowing it to be a powerfull and rich tool for data storage
 organization and encapsulation.
 
 An example of a structure being declarated and used is:
+
 ```tq
 struct Biography {
 	@public let u8 myAge
@@ -862,17 +904,19 @@ func ... {
 The structure `Biography` on the example have 3 fields, an integer `myAge` and two strings `myName` and `myGithub`.
 The resulting size of this structure, in memory, will be the sum of all fields' sizes plus any metadata that the compiler finds necessary to the program's work.
 
- #### Functions and Methods
+#### Functions and Methods
 
 Structures can contain member functions that execute within the structure's context. those functions have access to all the structure's members alongside non-private inherited members.
 
 member functions can be implemented as the same as normal functions inside the structure boundaries. Those functions are only accessible though a instance instance of the structure.
 
 It is also possible to implement functions inside the structure context that cannot be called from the instance, needing to be referred using the type name itself, so called static functions. To define a function as static, use the attribute `@static`.
+
 #### Constructors
 
 Sometimes, it is usefull to have a single function to abstract complex initialization of data.
 for instance, take the following structure declaration example:
+
 ```tq
 struct Biography {
 	@public let string name
@@ -884,6 +928,7 @@ struct Biography {
 ```
 
 To initialize this structure, the following code:
+
 ```tq
 #/// func scope ///
 # Declarating the variable and creating the instance...
@@ -896,6 +941,7 @@ myBio.birthYear = 07
 ```
 
 Or use the inline constructor to do it:
+
 ```tq
 # Declarating the variable, creating the instance
 # and defining the initial data ...
@@ -907,12 +953,12 @@ let myBio = new Biography() {
 }
 ```
 
-
 To make life easyer, the language allows to declare a special function that will be called automatically
 when the structure is initialized, called constructor. The constructor can accept parameters, read and set
 variables and run code as any function can do.
 
 A constructor can be declarated as follows:
+
 ```tq
 struct Biography {
 	...
@@ -923,6 +969,7 @@ struct Biography {
 ```
 
 As it need some input data, the constructor will ask for some arguments:
+
 ```tq
 struct Biography {
 	...
@@ -938,6 +985,7 @@ declarated constructors (it includes empty constructors).
 :::
 
 after that, we can process the data how we want:
+
 ```tq
 struct Biography {
 	...
@@ -964,7 +1012,7 @@ from Std.Memory import
 struct Biography {
 	...
 	@static func create(string name, string gh, string age) *Biography {
-		let newBio = alloc(Biography)
+		let newBio = create(Biography)
 
 		newBio.name = name
 		newBio.github = gh
@@ -1077,7 +1125,7 @@ struct Biography {
         @lay(..32) 							# Define field inside range 0x0 and 0x4
         let Tag tag
         let bool active                     # alignment of 1-bits
-        
+
         @off(80)							# Define field ofset at 0x0A
         let StringBuffer(5) name            # alignment of 8-bits * 5
         let u16 index                       # alignment of 16-bits
@@ -1101,6 +1149,7 @@ struct Biography {
         let u16 index                       # alignment of 16-bits
     }
     ```
+
 </details>
 
 <details>
@@ -1123,6 +1172,7 @@ To define an union, use the `@union` attribute in any struct.
 
     Unions, by default, are tagged.
      Access them in an unsafe context for avoiding tag check or use packets to manually define tag-free unions.
+
 </details>
 
 <details>
@@ -1180,9 +1230,11 @@ Interfaces are designed to be lightweight and avoid forcing large abstraction hi
 Polymorphism is achieved through references to structs that implement the same interface
 or extends the same types.
 This allows different struct implementations to be used interchangeably.
+
 </details>
 
 ---
+
 ### Typedefs
 
 :::under-construction
@@ -1194,6 +1246,7 @@ with custom rules and behavior.
 #### Declarting Typedefs
 
 To declare a typedef, you can do:
+
 ```tq
 typedef MyCustomType {
 	# Here you can define value
@@ -1257,13 +1310,16 @@ typedef MyCustomType {
 After define entries inside the typedef, you will be ble to use them as literal values.
 
 When using numeric values, you can just use a number literal included in the typedef:
+
 ```tq
 let MyCustomType myvar1 = 5
 ```
+
 Using a number that is not included in the typedef inside a checked context will result in an error.
 
 When using literal values, you need to first reference the typedef or use the dot
 notation to automatically identify the typedef type, if possible:
+
 ```tq
 let myvar1 = MyCustomType.NamedValue1
 let MyCustomType myvar2 = .NamedValue2
@@ -1304,14 +1360,15 @@ func doOrder(string order) !void {
 }
 ```
 
-
 ---
+
 ### References
+
 :::under-construction
 :::
 
-
 ---
+
 ### Nullability
 
 In tq, to ensure security, all data and data reference is assumed to exist and
@@ -1322,10 +1379,12 @@ The language allows to specify when a data can be expected to be nullable or not
 a variety of security features to prevent errors when acessing null values.
 
 ---
+
 #### The nullable wrapper
 
 It is possible to declare nullable types wrapping them with the nullable generic type.
 This wrapping can be made putting the interrogation (`?`) character right before the desired type.
+
 ```tq
 #/// func scope ///
 ?i32                # Nullable signed 32-bit integer
@@ -1338,11 +1397,12 @@ This wrapping can be made putting the interrogation (`?`) character right before
 The language also provides some features to make the life using nullable types esier.
 
 The nullable wrapper will not allow you to access the data directly.
+
 ```tq
 func foo() ?i32 { ... }
 
 ### /!\ Compilation Error!
-`?i32` is not assignable to `i32`, unwrap the value first!
+`?i32` is not assignable to `i32`. Unwrap the value first!
 ###
 let i32 myNumber = foo()
 ```
@@ -1364,13 +1424,16 @@ func ... {
 		let i32 value = myNumber
 	}
 
-	# Compilation Error! `?i32` is not assignable to `i32`
+	### /!\ Compilation Error!
+	`?i32` is not assignable to `i32`. Unwrap the value first!
+	###
 	let i32 value = myNumber
 }
 ```
 
 Or ignore the check and manually unwrap the condition using the `.unwrap()` call
 or the `?` operator:
+
 ```tq
 func foo() ?i32 { ... }
 
@@ -1400,6 +1463,7 @@ func ... {
 ```
 
 ---
+
 ### Errors
 
 All programmers needs to accept that in some moment, their code will, somehow, fail.
@@ -1409,6 +1473,7 @@ To make the coding process less stressing, tq presents ways to handle errors, so
 and clean data and adjust the process routine as the program needs.
 
 ---
+
 #### Handling Errors
 
 In tq, any error, exception or invalid operation is handled as an Error. \
@@ -1444,7 +1509,7 @@ let u32 foo = tryToReturnSomething()
 
 Instead, you need to unwrap the result or handle the error somehow.
 
-The first way of doing it is, as simply as this is, ignore the error with 
+The first way of doing it is, as simply as this is, ignore the error with
 the `.ignored()` call or the `!` operator after the resulted failable value.
 
 Pay attention that the ignored result will return a nullable value that will
@@ -1464,6 +1529,7 @@ let ?u32 bar = tryToReturnSomething().ignored()  # not unwrapped
 ```
 
 ---
+
 If the error cannnot be just ignored and need a specific process branching to
 handle it, the error wrapper provide the `.onCatch()` call and the `catch` operator:
 
@@ -1474,7 +1540,10 @@ handle it, the error wrapper provide the `.onCatch()` call and the `catch` opera
 tryToDoSomething() catch(error err)
 	Std.Console.writeln("An error of type \{err.name} has occurred!")
 tryToReturnSomething() catch {
-	Std.Console.writeln("Aborting due internal error!")
+	Std.Console.writeln(
+		"The process could not be completed " +
+		"aborting due internal error!"
+	)
 	throw
 }
 
@@ -1483,13 +1552,16 @@ tryToDoSomething().onCatch((error err) => {
 	Std.Console.writeln("An error of type \{err.name} has occurred!")
 })
 tryToReturnSomething().onCatch((error err) => {
-	Std.Console.writeln("The process could not be completed,")
-	Std.Console.writeln("aborting due internal error!")
+	Std.Console.writeln(
+		"The process could not be completed " +
+		"aborting due internal error!"
+	)
 	throw err
 })
 ```
 
 ---
+
 And finally, if the error cannot be handled by the current call and is better to
 be handled by the caller, it's possible to use the `try` operator.
 
@@ -1501,14 +1573,15 @@ of an error.
 # If `tryToDoSomething` return a error, the function will abort and
 # the error will be raised to the caller
 try tryToDoSomething()
-let u32 foo = try tryToReturnSomething() 
+let u32 foo = try tryToReturnSomething()
 
-# Tip: You can do as well
+# Tip: Same behaviour as
 tryToDoSomething() catch throw
 let u32 foo = tryToReturnSomething() catch throw
 ```
 
 ---
+
 #### Raising an Error
 
 To allow a function to raise errors and alert any caller about a process error,
@@ -1548,7 +1621,7 @@ finish the name with an `Error` sulfix.
 func safeDivide(f32 numerator, f32 denominator) !f32 {
 	if (denominator == 0) {
 		# Use the `new` operator to create a
-		# fresh instance
+		# fresh instance of the error
 		throw new DenominatorCannotBeZeroError()
 	}
 
@@ -1556,9 +1629,10 @@ func safeDivide(f32 numerator, f32 denominator) !f32 {
 }
 ```
 
-
 ---
+
 ## Functions
+
 :::under-construction
 :::
 
@@ -1571,6 +1645,7 @@ This block can easily be called by other functions in any moment or order.
 #### Declaring and Invoking
 
 A example of function declaration and call in tq is
+
 ```tq
 # Declaring a function called `foo`
 func foo() {
@@ -1579,11 +1654,12 @@ func foo() {
 
 func main() !void {
 	Std.Console.writeln("foo will be invoked now...")
-	# Invoking our foo function 
+	# Invoking our foo function
 	foo()
 	Std.Console.writeln("foo finished!")
 }
 ```
+
 ```text title="Console Output"
 foo will be invoked now...
 Hello, World!
@@ -1591,6 +1667,7 @@ foo finished!
 ```
 
 the syntax for declare a function is:
+
 ```pseudo
 func <name>(<argument type> <argument name>, <...>) <optional type> { <code to execute> }
 ```
@@ -1599,6 +1676,7 @@ where `<name>` is the identifier for reffer to the function and
 `<optional type>` is the type that the function returns, ornothing for void.
 
 A function can be invoked by it reference followed by a opening and closing parenthesis `()` as follows:
+
 ```tq
 #/// func scope ///
 myFunctionReference()
@@ -1606,11 +1684,10 @@ myFunctionReference()
 
 #### Parameters and arguments
 
-
 Some functions can ask for arguments to return some operated value or behave diferently depending
 on how it is needed.
 
-During the function declaration, parameters can be included as *typed identifiers* to identify their
+During the function declaration, parameters can be included as _typed identifiers_ to identify their
 type and allow them to be refered inside the function block.
 
 ```tq
@@ -1620,8 +1697,8 @@ type and allow them to be refered inside the function block.
 func foo(anytype any, i32 number) void { ... }
 ```
 
-
 If the function ask for arguments, the values should be declarated, in order, inside the parenthesis
+
 ```tq
 @public func foo(i32 a, i8 b, i128 c) void { ... }
 
@@ -1631,7 +1708,7 @@ func ... {
 	const i128 myLonger = 2 ** 100
 
 	# correct call!
-	foo(myInt, myByte, myLonger) 
+	foo(myInt, myByte, myLonger)
 
 	### /!\ Compilation Error!
 		There's no function 'foo' with this parameter type order!
@@ -1686,12 +1763,14 @@ func writeText(i32 value) {
 	Std.Console.writeln("My number is:" + value)
 }
 ```
+
 </details>
 :::
 
-
 ---
+
 ## Conditionals
+
 :::under-construction
 :::
 
@@ -1722,6 +1801,7 @@ if sayHello
 # This statement is outside the condition!
 Std.Console.writeln("Goodbye, World!")
 ```
+
 ```text title="Console Output"
 Goodbye, World!
 ```
@@ -1859,7 +1939,9 @@ func ... {
 ```
 
 ---
+
 ## Loops
+
 :::under-construction
 :::
 
@@ -1868,17 +1950,20 @@ loops must be used. Loops are structures used to repeat a selected code section
 until some condition is reached. Bellow are the loop types that the language supports:
 
 ---
+
 ### While loops
 
 While loops are the most basic loop types. It while it conditional is valid or
 the code reaches a breakpoint.
 
 These are the possibilities for the while statement syntax:
+
 ```pseudo
 while <condition> <statement>
 while <condition> : <step> <statement>
 while <declaration> : <condition> : <step> <statement>
 ```
+
 `declaration` - Context variables that will be accessible inside the loop
 `condition` - The boolean value that will be tested before each iteration. The loop will continue running while this is true
 `step` - A process to be executed after each loop iteration
@@ -1893,6 +1978,7 @@ for (int i = 0; i < 5; i++) {
 }
 puts("Loop break")
 ```
+
 ```tq title="In tq"
 #/// func scope ///
 while i = 0 : index < 5 : i++ {
@@ -1900,6 +1986,7 @@ while i = 0 : index < 5 : i++ {
 }
 Std.Console.log("Loop break")
 ```
+
 ```text title="Console Output"
 Hello, Scoped World!
 Hello, Scoped World!
@@ -1910,6 +1997,7 @@ Loop break
 ```
 
 Using a `break` statement, it is possible to stop the loop before its condition fails:
+
 ```tq
 #/// func scope ///
 let index = 10
@@ -1921,6 +2009,7 @@ while index >= 0 {
 }
 Std.Console.writeln(index)
 ```
+
 ```text title="Console Output"
 Hello, Scoped World!
 Hello, Scoped World!
@@ -1939,7 +2028,9 @@ while (index < 10) : (index++) Std.Console.log("Hello, World!")
 ```
 
 ---
+
 ### For loops
+
 :::not-implemented
 :::
 
@@ -1963,12 +2054,16 @@ func ... {
 ```
 
 ---
+
 ## Defer & ErrDefer
+
 :::under-construction
 :::
 
 ---
+
 ## Labels
+
 :::under-construction
 :::
 
@@ -1976,19 +2071,21 @@ The language provides a special syntatic and semantic feature called Labels.
 // TODO
 
 ---
+
 ## Unsafe
 
 :::under-construction
 :::
 
 ---
+
 ## Async
 
 :::under-construction
 :::
 
-
 ---
+
 ## Namespaces
 
 Namespaces are a resource used for organization and encapsulation, used to divide the
@@ -2034,10 +2131,11 @@ neasted namespaces.
 Files are ignored and their content is put directly inside the parent namespace.
 
 The concept of this system is designed to allow maximum flexibility with
-namespace design and organization, also helping with organization and 
+namespace design and organization, also helping with organization and
 uto-documentation.
 
 Let's take the following project folder as a example:
+
 ```dir
 MyProject:
   |-- Entities/
@@ -2053,19 +2151,21 @@ MyProject:
 ```
 
 And knowing that:
+
 - All the following members are marked with the `@public` attribute;
 - `PhysicsBody.tq`, `ColisionBox.tq`, `Earth.tq`, `Mars.tq` and `Uranus.tq` contais all
-empty structures that inherits the file name;
+  empty structures that inherits the file name;
 - `Physics.tq` contains the functions:
-    - `calculateSpeed(f64 time, f64 force) f64`
-    - `calculateForce(f64 forceX, f64 forceY) f64`
+  - `calculateSpeed(f64 time, f64 force) f64`
+  - `calculateForce(f64 forceX, f64 forceY) f64`
 - `Constants.tq` contains the constants:
-    - `const f64 earth_gravity = 9.80`
-    - `const f64 mars_gravity = 3.73`
-    - `const f64 uranus_gravity = 8.87`
+  - `const f64 earth_gravity = 9.80`
+  - `const f64 mars_gravity = 3.73`
+  - `const f64 uranus_gravity = 8.87`
 
 And compiling the module named as `MyProject`,
 The compilation will generate the following global reference table for this module:
+
 ```
 KIND:   IDENTIFIER:
 
@@ -2093,10 +2193,10 @@ parsed into namespaces. If that's the case, the files and directories are ignore
 
 By default, the tq build system uses the following regular expressions to search file system entries: \
 Directories: `[a-zA-Z_][a-zA-Z0-9_]` \
-Files:       `[a-zA-Z_][a-zA-Z0-9_].tq`
-
+Files: `[a-zA-Z_][a-zA-Z0-9_].tq`
 
 ---
+
 ## metaprogramming
 
 ### Attributes
@@ -2122,68 +2222,69 @@ usefefull attributes for generic use. These are all of them:
 
 These attributes controlls the access of the reference of the member.
 
-| Attribute | Used in | Description |
-|-----------|:-------:|-------------|
-| `@public`                 | any program member | Allows any other member to access the reference |
-| `@internal`               | any program member | Allows only members of the same project to access the reference |
-| `@private`                | any program member | Allows only parent and sibling members to access the reference |
-| `@allowAcessTo(string)`   | any program member | Allows the access of the member to a certain reference |
-| `@allowAcessTo([]string)` | any program member | Allows the access of the member to a certain collection of references |
-| `@denyAcessTo(string)`    | any program member | Denies the access of the member to a certain reference |
-| `@denyAcessTo([]string)`  | any program member | Denies the access of the member to a certain collection of references |
-| `@static`                 | any program member | Forces the member to be stored and accessed stactically |
-| `@defineGlobal(string)`   | any program member | Creates a named reference for the member in the root of the program |
+| Attribute                 |      Used in       | Description                                                                        |
+| ------------------------- | :----------------: | ---------------------------------------------------------------------------------- |
+| `@public`                 | any program member | Allows any other member to access the reference                                    |
+| `@internal`               | any program member | Allows only members of the same project to access the reference                    |
+| `@private`                | any program member | Allows only parent and sibling members to access the reference                     |
+| `@allowAcessTo(string)`   | any program member | Allows the access of the member to a certain reference                             |
+| `@allowAcessTo([]string)` | any program member | Allows the access of the member to a certain collection of references              |
+| `@denyAcessTo(string)`    | any program member | Denies the access of the member to a certain reference                             |
+| `@denyAcessTo([]string)`  | any program member | Denies the access of the member to a certain collection of references              |
+| `@static`                 | any program member | Forces the member to be stored and accessed stactically                            |
+| `@defineGlobal(string)`   | any program member | Creates a named reference for the member in the root of the program                |
 | `@defineGlobal([]string)` | any program member | Creates a collection of named references for the member in the root of the program |
 
 #### OOP attributes
 
 These attributes controlls the Object-Oriented behavior of structures.
 
-| Attribute | Used in | Description |
-|-----------|:-------:|-------------|
-| `@final`                  | Structures         | Denies inheritance for other structures |
-| `@abstract`               | Structures         | Marks a structure as abstract |
-| `@interface`              | Structures         | Marks a structure as a interface |
-| `@valueOnly`              | Structures         | Marks a structure as never allowed to be allocated in the heap |
-| `@referenceOnly`          | Structures         | Marks a structure as never allowed to be allocated in the stack |
-| `@virtual`                | Functions (with structure as parent) | Allows a function to be overridden in a structure that inherits it parent |
-| `@override`               | Functions (with structure as parent) | Overrides a reference to a function of the inherited parent |
+| Attribute        |               Used in                | Description                                                               |
+| ---------------- | :----------------------------------: | ------------------------------------------------------------------------- |
+| `@final`         |              Structures              | Denies inheritance for other structures                                   |
+| `@abstract`      |              Structures              | Marks a structure as abstract                                             |
+| `@interface`     |              Structures              | Marks a structure as a interface                                          |
+| `@valueOnly`     |              Structures              | Marks a structure as never allowed to be allocated in the heap            |
+| `@referenceOnly` |              Structures              | Marks a structure as never allowed to be allocated in the stack           |
+| `@virtual`       | Functions (with structure as parent) | Allows a function to be overridden in a structure that inherits it parent |
+| `@override`      | Functions (with structure as parent) | Overrides a reference to a function of the inherited parent               |
 
 #### Function attributes
 
 These attributes modifies how functions are handled by the compiler.
 
-| Attribute | Used in | Description |
-|-----------|:-------:|-------------|
-| `@inline`                          | Functions    | Force a function to be implemented instead of invoked when called |
-| `@noInline`                        | Functions    | Force a function to be not inlined during optimization |
-| `@comptime`                        | Functions    | Force a function to be executed during compilation |
-| `@runtime`                         | Functions    | Force a function to be executed only during runtime |
-| `@callConv(Std.Compilation.Abi)`   | Functions    | declare the convention used for the calling on binary targets that support different ABIs |
+| Attribute                        |  Used in  | Description                                                                               |
+| -------------------------------- | :-------: | ----------------------------------------------------------------------------------------- |
+| `@inline`                        | Functions | Force a function to be implemented instead of invoked when called                         |
+| `@noInline`                      | Functions | Force a function to be not inlined during optimization                                    |
+| `@comptime`                      | Functions | Force a function to be executed during compilation                                        |
+| `@runtime`                       | Functions | Force a function to be executed only during runtime                                       |
+| `@callConv(Std.Compilation.Abi)` | Functions | declare the convention used for the calling on binary targets that support different ABIs |
 
 #### Overloading attributes
 
 Attributes that changes how references behaves when acessed or writed to.
 
-| Attribute | Used in | Description |
-|-----------|:-------:|-------------|
-| `@getter(function)` | Functions | Creates or modifies the nammed field in the parent function, using this function and it getter |
-| `@setter(function)` | Functions | Creates or modifies the nammed field in the parent function, using this function and it setter |
-| `@indexerGet`  | Functions | Overloads the indexer operator for the parent function, using this function and it getter |
-| `@indexerSet`  | Functions | Overloads the indexer operator for the parent function, using this function and it setter |
-| `@implicitConvert`  | Functions | Registers a implicit conversion of the type in the first parameter of the function to the return type of the function |
-| `@explicitConvert`  | Functions | Overloads the `as` operator to convert the type in the first parameter of the function to the return type of the function |
-| `@overrideOperator(Std.Math.Operator)` | Functions | Overloads the action of the specified operator. See [`Std.Math.Operator`](#) |
-| `@defineAttribute`  | Functions | Register the function as a new attribute with the specified name |
+| Attribute                              |  Used in  | Description                                                                                                               |
+| -------------------------------------- | :-------: | ------------------------------------------------------------------------------------------------------------------------- |
+| `@getter(function)`                    | Functions | Creates or modifies the nammed field in the parent function, using this function and it getter                            |
+| `@setter(function)`                    | Functions | Creates or modifies the nammed field in the parent function, using this function and it setter                            |
+| `@indexerGet`                          | Functions | Overloads the indexer operator for the parent function, using this function and it getter                                 |
+| `@indexerSet`                          | Functions | Overloads the indexer operator for the parent function, using this function and it setter                                 |
+| `@implicitConvert`                     | Functions | Registers a implicit conversion of the type in the first parameter of the function to the return type of the function     |
+| `@explicitConvert`                     | Functions | Overloads the `as` operator to convert the type in the first parameter of the function to the return type of the function |
+| `@overrideOperator(Std.Math.Operator)` | Functions | Overloads the action of the specified operator. See [`Std.Math.Operator`](#)                                              |
+| `@defineAttribute`                     | Functions | Register the function as a new attribute with the specified name                                                          |
 
 ---
+
 ### Creating your own attribute
 
 :::not-implemented
 :::
 
-
 ---
+
 ## Importing Modules and Namespaces
 
 Importing allows to use references outside the current script
@@ -2196,6 +2297,7 @@ readability of the code.
 ### Importing namespaces
 
 simple imports can be done by writing:
+
 ```pseudo
 from <namespace> import
 ```
@@ -2204,6 +2306,7 @@ Being `<namespace>` the relative or global reference to a namespace
 that is desired to import.
 
 A example of simple import is:
+
 ```tq
 from Std.Console import
 ```
@@ -2222,6 +2325,7 @@ func main() !void {
 ```
 
 ---
+
 ### Specifiing Imports
 
 Sometimes, is not necessary to import a entire namespace or doing so
@@ -2241,6 +2345,7 @@ Doing it also will not only import the desired content, as well scope
 the content of what is being imported inside a reference of the same name.
 
 e. g.:
+
 ```tq
 from Std import { Console, Mem }
 # `Console` and `Mem` are now directly referenceable
@@ -2269,8 +2374,8 @@ func main() !void  {
 }
 ```
 
-
 ---
+
 ### Import with alias
 
 To avoid reference conflicts or have control about the imported reference,
@@ -2294,6 +2399,7 @@ func main() !void {
 ```
 
 ---
+
 ## Memory
 
 ### Data References
@@ -2305,11 +2411,13 @@ When it comes to memory management, is important to understand what is data refe
 and dereferencing data before knowing how to use it.
 
 ---
+
 In diverse cases, it's usefull, better for performance or just innavoidable to handle some
 process with the data source instead of a copy of it. To solve this problem, all systems
 allows two ways of moving data around:
 
 #### Sending Data By Value
+
 means that the data being assigned is not the source, but a copy of it. Let's take a example:
 
 ```tq
@@ -2342,6 +2450,7 @@ func ... {
 	writeln("copy2 = \{copy2}")
 }
 ```
+
 ```text title="Console Output"
 original source = 10
 original copy1 = 10
@@ -2358,6 +2467,7 @@ This way, any modifications on data received by value will not be reflected in t
 data source.
 
 #### Sending Data By Reference
+
 means that the data being assigned is a reference to the source. Follow the example:
 
 ```tq
@@ -2368,7 +2478,7 @@ const ref2 = &source
 ```
 
 The unary operator `&` returns the reference of the field instead of it value. This means that
-`ref1` and `ref2` now *points* to `source`.
+`ref1` and `ref2` now _points_ to `source`.
 
 ```tq
 from Std.Console import
@@ -2394,6 +2504,7 @@ func ... {
 	writeln("ref2 = \{ref2}")
 }
 ```
+
 ```text title="Console Output"
 original source = 10
 original copy1 = 10
@@ -2410,6 +2521,7 @@ changed to this value too. In reality, only the value of `source` is changing an
 being reflected by `ref1` and `ref2`.
 
 ---
+
 ### Lifetime And Ownership
 
 :::under-construction
@@ -2427,6 +2539,7 @@ Language do not include any kind of borrowing system or borrow checking.
 :::
 
 ---
+
 #### Understanding Lifetime
 
 In a procedural language like tq, every program beggins in a certain defined
@@ -2436,6 +2549,7 @@ where a method starts, ends or a data is sent in or out a function, it can under
 where these data is being used and where it is being discarted.
 
 let's take the following code as an example:
+
 ```tq
 func main() !void {
     const message1 = "Hello, World!"
@@ -2532,6 +2646,7 @@ func sayMessage(string msg) {
 ```
 
 ---
+
 #### The Static Garbage Collector
 
 However, tq can ease the duty of cleaning up objects every single time it
@@ -2563,7 +2678,6 @@ func sayMessage(string msg) {
 Even without any destructor calls, this code can finely be compiled and executed
 without any leaks, thanks to the static GC.
 
-
 ```tq title="Static GC post-processed code
 func main() !void {
 	const message1 = "Hello, World!"
@@ -2589,9 +2703,7 @@ func sayMessage(string msg) {
 }
 ```
 
-
 #### disabling the garbafe Collector
-
 
 As everthing in tq, you has full controll of every rsource provided. The
 language gives you full hability to manually choose when resources must be freeled.
@@ -2614,7 +2726,7 @@ func main() !void {
 	GC.turnOff()
 
 	var myObject = new MyHeapObject()
-	
+
 	# This enables the GC again
 	GC.turnOn()
 
@@ -2623,6 +2735,7 @@ func main() !void {
 ```
 
 ---
+
 :::not-implemented
 
 as the same way as the language automatically and optionally
@@ -2653,6 +2766,7 @@ also call the destructor of it owned data.
 :::
 
 ---
+
 ### Scope Allocators
 
 :::under-construction
@@ -2666,8 +2780,8 @@ everything allocated with it.
 
 :::
 
-
 ---
+
 ### Data alignment
 
 :::under-construction
@@ -2678,11 +2792,10 @@ everything allocated with it.
 ## Asyncronous
 
 The language's standard library and compiler have built-in features that allows the development of
-asyncronous programming. 
+asyncronous programming.
 
 Asyncrony is the hability of schedue calls and routines to run only when they are able to, executing
 other tasks meanwhile the current one is busy or waiting.
-
 
 ## Low-Level
 
@@ -2697,6 +2810,7 @@ Embedded and bare-metal development, system programming and better memory
 managing are just some examples of why this access is needed.
 
 ---
+
 ### Inline Assembly
 
 :::not-implemented
