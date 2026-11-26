@@ -143,7 +143,7 @@ func ... {
 	)
 
 	# Local variables are expressions too!
-	let collection = {5, 10, 20}.repeat(10 * 10)
+	let collection = [5, 10, 20].repeat(10 * 10)
 	# Number literal  ^  ^^  ^^         ^^   ^^
 	# Operation                         ^^^^^^^
 	# collection     ^^^^^^^^^^^
@@ -209,11 +209,13 @@ Std.Console.writeln((10 + 5) * 20) # 300
 | `a > b`     | Greater than                                                                 |
 | `a <= b`    | Less or equal                                                                |
 | `a >= b`    | Greater or equal                                                             |
-| `a OR b`    | Bitwise OR                                                                   |
-| `a AND b`   | Bitwise AND                                                                  |
-| `a XOR b`   | Bitwise XOR                                                                  |
+| `a ⋎ b`     | Bitwise OR                                                                   |
+| `a ⋏ b`     | Bitwise AND                                                                  |
+| `a ⊕ b`     | Bitwise XOR                                                                  |
 | `a << b`    | Left shift                                                                   |
-| `a >> b`    | Right shift                                                                  |
+| `a >> b`    | Right shift (arithmetic)                                                     |
+| `a <<% b`   | Left shift with masking                                                      |
+| `a >>% b`   | Right shift with masking (arithmetic)                                        |
 | `a as T`    | Type cast                                                                    |
 | `+a`        | Unary plus                                                                   |
 | `-a`        | Unary negation                                                               |
@@ -243,12 +245,14 @@ From lowest precedence to highest precedence.
 | 3     | `or` `and`                                    |
 | 4     | `+` `+%` `+\|` `-` `-%` `-\|`                 |
 | 5     | `*` `*%` `*\|` `/` `/_` `/^` `%` `**`         |
-| 6     | `==` `!=` `===` `!==` `<` `>` `<=` `>=`       |
-| 7     | `AND` `OR` `XOR` `<<` `>>`                    |
-| 8     | `as`                                          |
-| 9     | Prefix: `+` `-` `*` `&` `~` `!` `?` `++` `--` |
-| 10    | Postfix: `++` `--` `!` `?`                    |
-| 11    | `a.b` `a(b)` `a[b]`                           |
+| 6     | `⋏`, `⋎`, `⊕`,                                |
+| 7     | `<<`, `>>`, `<<%`, `>>%`                      |
+| 8     | `==` `!=` `===` `!==` `<` `>` `<=` `>=`       |
+| 9     | `AND` `OR` `XOR` `<<` `>>`                    |
+| 10    | `as`                                          |
+| 11    | Prefix: `+` `-` `*` `&` `~` `!` `?` `++` `--` |
+| 12    | Postfix: `++` `--` `!` `?`                    |
+| 13    | `a.b` `a(b)` `a[b]`                           |
 
 #### Expression Types
 
@@ -271,10 +275,11 @@ From lowest precedence to highest precedence.
 | `x++`                 | Postfix unary expression           | `typeof(x)`                                           |
 | `a ? b : c`           | Ternary expression                 | (Same as both `b` and `c`)                            |
 | `x as T`              | Cast expression                    | `T`                                                   |
+| `&T`                  | Get reference expresison           | `*T`                                                  |
 | `throw expr`          | Throw expression                   | `Std.Types.Error`                                     |
 | `new T(...)`          | Object construction                | `T` or `*T`                                           |
 | `match expr { ... }`  | Match expression                   | (Depends on case results or explicit type assignment) |
-| `{expr1, expr2, ...}` | Generic collection/type expression | Slice of common type of `expr1`, `expr2`, etc.        |
+| `[expr1, expr2, ...]` | Generic collection/type expression | Collection of common type of `expr1`, `expr2`, etc.   |
 | `let T x` `let x`     | Local variable declaration         | `T` or inferred type                                  |
 | `const T x` `const x` | Local constant declaration         | `T` or inferred type                                  |
 
@@ -683,14 +688,14 @@ of its type and cannot change after declaration.
 
 ```tq
 #/// func scope ///
-let [5]i32 numbers = {10, 20, 30, 40, 50}
+let [5]i32 numbers = [10, 20, 30, 40, 50]
 
-const [_]string fruits = {
+const [_]string fruits = [
     "orange",
     "mango",
     "strawberry",
     "tomato"
-}
+]
 
 const [20]i8 myBytes
 ```
@@ -713,7 +718,7 @@ Because slices reference the original array memory, modifications made through a
 
 ```tq
 #/// func scope ///
-let [5]i32 numbers = {10, 20, 30, 40, 50}
+let [5]i32 numbers = [10, 20, 30, 40, 50]
 
 let []i32 middle = numbers[1..4]
 
@@ -740,7 +745,7 @@ The operator returns the element stored at the specified position.
 
 ```tq
 #/// func scope ///
-let []i32 myArray = &{10, 20, 30, 40, 50}
+let []i32 myArray = &[10, 20, 30, 40, 50]
 
 let i32 elementAt1 = myArray[1] # = 20
 let i32 elementAt2 = myArray[2] # = 30
@@ -751,7 +756,7 @@ Any integer numeric type is valid as an index value.
 
 ```tq
 #/// func scope ///
-let []i32 myArray = &{10, 20, 30, 40, 50}
+let []i32 myArray = [10, 20, 30, 40, 50]
 
 let i8 myIndex = 0
 Std.Console.writeln(myArray[myIndex])
@@ -778,15 +783,15 @@ func main() !void {
     # Elements can be added to the list with
     # no worries as it will dinamically allocate
     # memory when needed.
-    byteList.add(10)
-    byteList.add(20)
-    byteList.add(30)
-    byteList.add(40)
+    byteList.append(10)
+    byteList.append(20)
+    byteList.append(30)
+    byteList.append(40)
 
     # Elements can also be removed from the list
     byteList.removeAt(2)
 
-    for i in byteList do writeln(i)
+    for (i in byteList) writeln(i)
 }
 ```
 
@@ -2045,7 +2050,7 @@ func ... {
 	for i in ..50:10 writeln(i)
 
 	# Looping though each element of a array
-	let []byte numbers = {22, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43}
+	let [_]byte numbers = [22, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
 	for v in numbers {
 		write("Example of a prime number:")
 		writeln(v)
@@ -2222,32 +2227,40 @@ usefefull attributes for generic use. These are all of them:
 
 These attributes controlls the access of the reference of the member.
 
-| Attribute                 |      Used in       | Description                                                                        |
-| ------------------------- | :----------------: | ---------------------------------------------------------------------------------- |
-| `@public`                 | any program member | Allows any other member to access the reference                                    |
-| `@internal`               | any program member | Allows only members of the same project to access the reference                    |
-| `@private`                | any program member | Allows only parent and sibling members to access the reference                     |
-| `@allowAcessTo(string)`   | any program member | Allows the access of the member to a certain reference                             |
-| `@allowAcessTo([]string)` | any program member | Allows the access of the member to a certain collection of references              |
-| `@denyAcessTo(string)`    | any program member | Denies the access of the member to a certain reference                             |
-| `@denyAcessTo([]string)`  | any program member | Denies the access of the member to a certain collection of references              |
-| `@static`                 | any program member | Forces the member to be stored and accessed stactically                            |
-| `@defineGlobal(string)`   | any program member | Creates a named reference for the member in the root of the program                |
+{/* Ignored by now
+| `@denyAccessTo(string)` | any program member | Denies the access of the member to a certain reference |
+| `@denyAccessTo([]string)` | any program member | Denies the access of the member to a certain collection of references |
+| `@defineGlobal(string)` | any program member | Creates a named reference for the member in the root of the program |
 | `@defineGlobal([]string)` | any program member | Creates a collection of named references for the member in the root of the program |
+*/}
+
+{/* Not implemented
+| `@defineAttribute`                     | Functions | Register the function as a new attribute with the specified name                                                          |
+*/}
+
+| Attribute                  |      Used in       | Description                                                              |
+| -------------------------- | :----------------: | ------------------------------------------------------------------------ |
+| `@public`                  | any program member | Allows any other member to access the reference                          |
+| `@internal`                | any program member | Allows only members of the same project to access the reference          |
+| `@private`                 | any program member | Allows only parent and sibling members to access the reference           |
+| `@protected`               | any program member | Allows only parent, sibling and children members to access the reference |
+| `@allowAccessTo(string)`   | any program member | Allows the access of the member to a certain reference                   |
+| `@allowAccessTo([]string)` | any program member | Allows the access of the member to a certain collection of references    |
+| `@static`                  | any program member | Forces the member to be stored and accessed stactically                  |
 
 #### OOP attributes
 
 These attributes controlls the Object-Oriented behavior of structures.
 
-| Attribute        |               Used in                | Description                                                               |
-| ---------------- | :----------------------------------: | ------------------------------------------------------------------------- |
-| `@final`         |              Structures              | Denies inheritance for other structures                                   |
-| `@abstract`      |              Structures              | Marks a structure as abstract                                             |
-| `@interface`     |              Structures              | Marks a structure as a interface                                          |
-| `@valueOnly`     |              Structures              | Marks a structure as never allowed to be allocated in the heap            |
-| `@referenceOnly` |              Structures              | Marks a structure as never allowed to be allocated in the stack           |
-| `@virtual`       | Functions (with structure as parent) | Allows a function to be overridden in a structure that inherits it parent |
-| `@override`      | Functions (with structure as parent) | Overrides a reference to a function of the inherited parent               |
+| Attribute    |               Used in                | Description                                                               |
+| ------------ | :----------------------------------: | ------------------------------------------------------------------------- |
+| `@final`     |              Structures              | Denies inheritance for other structures                                   |
+| `@abstract`  |              Structures              | Marks a structure as abstract                                             |
+| `@interface` |              Structures              | Marks a structure as a interface                                          |
+| `@valueOnly` |              Structures              | Marks a structure as never allowed to be allocated in the heap            |
+| `@class`     |              Structures              | Marks a structure as never allowed to be allocated in the stack           |
+| `@virtual`   | Functions (with structure as parent) | Allows a function to be overridden in a structure that inherits it parent |
+| `@override`  | Functions (with structure as parent) | Overrides a reference to a function of the inherited parent               |
 
 #### Function attributes
 
@@ -2255,10 +2268,10 @@ These attributes modifies how functions are handled by the compiler.
 
 | Attribute                        |  Used in  | Description                                                                               |
 | -------------------------------- | :-------: | ----------------------------------------------------------------------------------------- |
-| `@inline`                        | Functions | Force a function to be implemented instead of invoked when called                         |
-| `@noInline`                      | Functions | Force a function to be not inlined during optimization                                    |
-| `@comptime`                      | Functions | Force a function to be executed during compilation                                        |
-| `@runtime`                       | Functions | Force a function to be executed only during runtime                                       |
+| `@inline`                        | Functions | Forces a function to be implemented instead of invoked when called                        |
+| `@noInline`                      | Functions | Forces a function to be not inlined during optimization                                   |
+| `@comptime`                      | Functions | Forces a function to be executed during compilation                                       |
+| `@runtime`                       | Functions | Forces a function to be executed only during runtime                                      |
 | `@callConv(Std.Compilation.Abi)` | Functions | declare the convention used for the calling on binary targets that support different ABIs |
 
 #### Overloading attributes
@@ -2267,14 +2280,11 @@ Attributes that changes how references behaves when acessed or writed to.
 
 | Attribute                              |  Used in  | Description                                                                                                               |
 | -------------------------------------- | :-------: | ------------------------------------------------------------------------------------------------------------------------- |
-| `@getter(function)`                    | Functions | Creates or modifies the nammed field in the parent function, using this function and it getter                            |
-| `@setter(function)`                    | Functions | Creates or modifies the nammed field in the parent function, using this function and it setter                            |
 | `@indexerGet`                          | Functions | Overloads the indexer operator for the parent function, using this function and it getter                                 |
 | `@indexerSet`                          | Functions | Overloads the indexer operator for the parent function, using this function and it setter                                 |
 | `@implicitConvert`                     | Functions | Registers a implicit conversion of the type in the first parameter of the function to the return type of the function     |
 | `@explicitConvert`                     | Functions | Overloads the `as` operator to convert the type in the first parameter of the function to the return type of the function |
 | `@overrideOperator(Std.Math.Operator)` | Functions | Overloads the action of the specified operator. See [`Std.Math.Operator`](#)                                              |
-| `@defineAttribute`                     | Functions | Register the function as a new attribute with the specified name                                                          |
 
 ---
 
@@ -2319,7 +2329,7 @@ from Std.Console import
 
 func main() !void {
 	# `writeln` is not a member of the `MyProgram` namespace,
-	# in reality it is being imported from `Std.Console`!
+	# it is being imported from `Std.Console`!
 	writeln("Hello, World!")
 }
 ```
